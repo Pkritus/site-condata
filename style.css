@@ -1,0 +1,166 @@
+/* Cores tiradas da logo da Condata */
+:root {
+  --laranja: #F87850;
+  --laranja-escuro: #C9512A;
+  --hero: #DC6340;          /* um tom abaixo do laranja da logo, para o texto branco ficar legível */
+  --cinza: #757B70;
+  --raio: 12px;
+
+  /* Tema claro (padrão) */
+  --texto: #3A3D37;
+  --texto-suave: #6B7166;
+  --fundo: #FAFAF8;
+  --fundo-alt: #F2F2EE;
+  --superficie: #FFFFFF;
+  --borda: #D6D6D0;
+  --rodape: #3A3D37;
+  --link: #C9512A;
+  --verde: #1A8F3C;
+  --vermelho: #C0392B;
+  --sombra: 0 2px 10px rgba(0, 0, 0, .06);
+  --sombra-forte: 0 6px 18px rgba(0, 0, 0, .1);
+  color-scheme: light;
+}
+
+/* Tema escuro */
+[data-tema="escuro"] {
+  --texto: #ECECE8;
+  --texto-suave: #B4B8AE;
+  --fundo: #1B1C1A;
+  --fundo-alt: #222420;
+  --superficie: #2A2C28;
+  --borda: #44473F;
+  --rodape: #121311;
+  --link: #F89A78;
+  --verde: #5CCB7E;
+  --vermelho: #F08A7E;
+  --sombra: 0 2px 10px rgba(0, 0, 0, .35);
+  --sombra-forte: 0 6px 18px rgba(0, 0, 0, .5);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--texto);
+  background: var(--fundo);
+  line-height: 1.6;
+  transition: background .25s, color .25s;
+}
+a { color: var(--link); }
+
+/* Topo */
+.topo {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+  padding: .75rem 5%;
+  background: var(--superficie);
+  box-shadow: var(--sombra);
+  position: sticky; top: 0; z-index: 10;
+}
+.topo__logo { height: 52px; display: block; }
+.topo__direita { display: flex; align-items: center; gap: 1rem; }
+.topo__menu a {
+  margin-left: 1.5rem; text-decoration: none; color: var(--texto); font-weight: 600;
+}
+.topo__menu a:hover { color: var(--laranja); }
+[data-tema="escuro"] .topo__logo { filter: brightness(1.35); }
+
+/* Botão de tema */
+.botao-tema {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--borda); background: transparent; color: var(--texto);
+  cursor: pointer;
+}
+.botao-tema:hover { border-color: var(--laranja); color: var(--laranja); }
+.botao-tema svg { width: 20px; height: 20px; }
+.icone-sol { display: none; }
+[data-tema="escuro"] .icone-sol { display: block; }
+[data-tema="escuro"] .icone-lua { display: none; }
+
+/* Apresentação */
+.hero {
+  background: var(--hero); color: #FFFFFF;
+  text-align: center; padding: 4rem 5%;
+}
+.hero__saudacao { opacity: .9; font-size: 1.05rem; }
+.hero h1 { font-size: clamp(1.7rem, 4vw, 2.6rem); margin: .5rem auto; max-width: 800px; line-height: 1.25; }
+.hero__texto { max-width: 640px; margin: 0 auto 1.5rem; opacity: .95; }
+
+/* Seções */
+.secao { padding: 3rem 5%; }
+.secao--alternada { background: var(--fundo-alt); }
+.secao h2 {
+  margin-bottom: 1.5rem;
+  border-left: 5px solid var(--laranja);
+  padding-left: .75rem;
+  color: var(--texto);
+}
+
+/* Cards (grid inteligente: o mesmo efeito do ResizeObserver do projeto Spotify, só com CSS) */
+.grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+.card {
+  background: var(--superficie); border-radius: var(--raio); padding: 1.25rem;
+  box-shadow: var(--sombra); border-top: 4px solid var(--laranja);
+  text-decoration: none; color: inherit;
+  transition: transform .2s, box-shadow .2s;
+}
+.card h3 { margin-bottom: .35rem; color: var(--texto); }
+.card p { color: var(--texto-suave); }
+.card--link:hover, .link-util:hover { transform: translateY(-4px); box-shadow: var(--sombra-forte); }
+
+.link-util {
+  display: flex; align-items: center; gap: .5rem;
+  background: var(--superficie); border-radius: var(--raio); padding: 1rem 1.25rem;
+  box-shadow: var(--sombra); text-decoration: none; color: var(--texto); font-weight: 500;
+  transition: transform .2s, box-shadow .2s;
+}
+.link-util::before { content: "↗"; color: var(--laranja); font-weight: 700; }
+
+/* Botões e campos */
+.botao {
+  display: inline-block; background: var(--texto); color: var(--fundo);
+  border: 0; padding: .75rem 1.5rem; border-radius: var(--raio);
+  cursor: pointer; text-decoration: none; font-size: 1rem; font-weight: 600;
+}
+.botao:hover { background: var(--laranja-escuro); color: #FFFFFF; }
+.botao--claro { background: #FFFFFF; color: var(--laranja-escuro); }
+.botao--claro:hover { background: #F2F2EE; color: var(--laranja-escuro); }
+
+input {
+  padding: .75rem 1rem; border: 1px solid var(--borda); border-radius: var(--raio);
+  background: var(--superficie); color: var(--texto);
+  font-size: 1rem; width: 100%; max-width: 360px; margin-bottom: 1rem;
+}
+input::placeholder { color: var(--texto-suave); }
+input:focus { outline: 2px solid var(--laranja); border-color: transparent; }
+
+/* Consulta de CNPJ */
+.consulta { display: flex; gap: .5rem; flex-wrap: wrap; align-items: flex-start; }
+.consulta input { margin-bottom: 0; }
+.erro { color: var(--vermelho); font-size: .9rem; min-height: 1.4rem; margin-top: .4rem; }
+.resultado { max-width: 640px; margin-bottom: 1rem; }
+.resultado dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; margin: .75rem 0 1rem; }
+.resultado dt { font-weight: 600; color: var(--texto); }
+.resultado dd { color: var(--texto-suave); }
+.resultado dd.ativa { color: var(--verde); font-weight: 700; }
+.resultado dd.inativa { color: var(--vermelho); font-weight: 700; }
+.aviso { font-size: .85rem; color: var(--texto-suave); max-width: 640px; }
+.oculto { display: none; }
+
+/* Rodapé */
+.rodape {
+  background: var(--rodape); color: #DDD;
+  text-align: center; padding: 2rem 5%; font-size: .9rem;
+}
+.rodape p { margin: .2rem 0; }
+.rodape__simbolo { height: 40px; margin-bottom: .75rem; }
+
+/* Celular */
+@media (max-width: 640px) {
+  .topo { justify-content: center; }
+  .topo__direita { flex-wrap: wrap; justify-content: center; }
+  .topo__menu a { margin: 0 .6rem; font-size: .9rem; }
+  .resultado dl { grid-template-columns: 1fr; }
+}
